@@ -15,12 +15,12 @@ function isSeparatorRole(name: string): boolean {
     return SEPARATOR_PATTERN.test(name.trim());
 }
 
-function getRoleColor(role: { colorString: string | null; }): string {
+function getRoleColor(role: { colorString: string | undefined; }): string {
     if (!role.colorString || role.colorString === "#000000") return "var(--interactive-normal)";
     return role.colorString;
 }
 
-function getRoleTextColor(role: { colorString: string | null; }): string {
+function getRoleTextColor(role: { colorString: string | undefined; }): string {
     if (!role.colorString || role.colorString === "#000000") return "var(--text-normal)";
     return role.colorString;
 }
@@ -34,7 +34,7 @@ function formatJoinDate(iso: string): string {
     }
 }
 
-function MemberRow({ userId, nick, joinedAt, guildId }: { userId: string; nick: string | undefined; joinedAt: string | undefined; guildId: string; }) {
+function MemberRow({ userId, nick, joinedAt, guildId }: { userId: string; nick: string | null | undefined; joinedAt: string | undefined; guildId: string; }) {
     const user = UserStore.getUser(userId);
     if (!user) return null;
 
@@ -142,7 +142,7 @@ function AllRolesModalComponent({ guildId, modalProps }: { guildId: string; moda
     // Members data (filtered by membersRoleId so it stays valid even when hidden)
     const members = useMemo(() => {
         if (!membersRoleId) return [];
-        const result: Array<{ userId: string; nick: string | undefined; joinedAt: string | undefined; }> = [];
+        const result: Array<{ userId: string; nick: string | null | undefined; joinedAt: string | undefined; }> = [];
 
         for (const userId of memberIds) {
             const member = GuildMemberStore.getMember(guildId, userId);

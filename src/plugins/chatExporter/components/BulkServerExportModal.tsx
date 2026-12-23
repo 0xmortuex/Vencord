@@ -106,7 +106,6 @@ export function BulkServerExportModal({ modalProps, initialGuildId }: BulkServer
                                 <Button
                                     key={f}
                                     size={Button.Sizes.SMALL}
-                                    look={format === f ? Button.Looks.FILLED : Button.Looks.OUTLINED}
                                     color={format === f ? Button.Colors.BRAND : Button.Colors.PRIMARY}
                                     onClick={() => setFormat(f)}
                                     disabled={isExporting}
@@ -130,7 +129,6 @@ export function BulkServerExportModal({ modalProps, initialGuildId }: BulkServer
                                 <Button
                                     key={opt.label}
                                     size={Button.Sizes.SMALL}
-                                    look={messageLimit === opt.value ? Button.Looks.FILLED : Button.Looks.OUTLINED}
                                     color={messageLimit === opt.value ? Button.Colors.BRAND : Button.Colors.PRIMARY}
                                     onClick={() => setMessageLimit(opt.value)}
                                     disabled={isExporting}
@@ -169,7 +167,6 @@ export function BulkServerExportModal({ modalProps, initialGuildId }: BulkServer
                                 <Button
                                     key={opt.v}
                                     size={Button.Sizes.SMALL}
-                                    look={combineMode === opt.v ? Button.Looks.FILLED : Button.Looks.OUTLINED}
                                     color={combineMode === opt.v ? Button.Colors.BRAND : Button.Colors.PRIMARY}
                                     onClick={() => setCombineMode(opt.v)}
                                     disabled={isExporting}
@@ -190,10 +187,10 @@ export function BulkServerExportModal({ modalProps, initialGuildId }: BulkServer
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                             <Forms.FormTitle>Servers ({selectedCount}/{guilds.length} selected)</Forms.FormTitle>
                             <div style={{ display: "flex", gap: "8px" }}>
-                                <Button size={Button.Sizes.TINY} look={Button.Looks.LINK} onClick={selectAllVisible} disabled={isExporting}>
+                                <Button look={Button.Looks.LINK} onClick={selectAllVisible} disabled={isExporting}>
                                     Select All{query ? " (shown)" : ""}
                                 </Button>
-                                <Button size={Button.Sizes.TINY} look={Button.Looks.LINK} onClick={selectNone} disabled={isExporting}>
+                                <Button look={Button.Looks.LINK} onClick={selectNone} disabled={isExporting}>
                                     Select None
                                 </Button>
                             </div>

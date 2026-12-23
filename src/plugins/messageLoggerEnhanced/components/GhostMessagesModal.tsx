@@ -210,7 +210,7 @@ export function GhostMessagesModal({ modalProps, initialChannelId }: GhostMessag
                     <Text variant="text-xs/normal" style={{ color: "var(--text-muted)" }}>and</Text>
                     <input type="date" value={dateTo} onChange={e => setDateTo(e.target.value)} className={cl("search")} style={{ width: "auto" }} />
                     {(dateFrom || dateTo) && (
-                        <Button size={Button.Sizes.TINY} look={Button.Looks.LINK} onClick={() => { setDateFrom(""); setDateTo(""); }}>Clear dates</Button>
+                        <Button look={Button.Looks.LINK} onClick={() => { setDateFrom(""); setDateTo(""); }}>Clear dates</Button>
                     )}
                 </div>
 

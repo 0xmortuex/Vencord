@@ -136,7 +136,6 @@ function ManageSchedulesModalComponent({ modalProps }: { modalProps: ModalProps;
 
                             <Button
                                 size={Button.Sizes.SMALL}
-                                look={Button.Looks.OUTLINED}
                                 color={Button.Colors.PRIMARY}
                                 disabled={run !== null}
                                 onClick={() => {
@@ -148,7 +147,6 @@ function ManageSchedulesModalComponent({ modalProps }: { modalProps: ModalProps;
                             </Button>
                             <Button
                                 size={Button.Sizes.SMALL}
-                                look={Button.Looks.OUTLINED}
                                 color={Button.Colors.PRIMARY}
                                 onClick={() => openScheduleModal({
                                     type: s.type,

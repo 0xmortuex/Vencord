@@ -37,7 +37,7 @@ export const Forms = {
     /** @deprecated use Paragraph from Vencord */
     FormText: Paragraph,
     /** @deprecated don't use this */
-    FormSection: "section" as never, // Backwards compat since Vesktop uses this
+    FormSection: "section" as const, // Backwards compat since Vesktop uses this
     /** @deprecated use `@components/Divider` */
     FormDivider: Divider as never, // Backwards compat since Vesktop uses this
 };

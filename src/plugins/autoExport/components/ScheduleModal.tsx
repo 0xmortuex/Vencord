@@ -248,7 +248,6 @@ function ScheduleModalComponent({ modalProps, target, existing }: {
     const freqButton = (f: Frequency, label: string) => (
         <Button
             size={Button.Sizes.SMALL}
-            look={frequency === f ? Button.Looks.FILLED : Button.Looks.OUTLINED}
             color={frequency === f ? Button.Colors.BRAND : Button.Colors.PRIMARY}
             onClick={() => setFrequency(f)}
         >
@@ -282,7 +281,6 @@ function ScheduleModalComponent({ modalProps, target, existing }: {
                                 <Button
                                     key={p.id + presetsVersion}
                                     size={Button.Sizes.SMALL}
-                                    look={Button.Looks.OUTLINED}
                                     color={Button.Colors.PRIMARY}
                                     onClick={() => applyPreset(p)}
                                     onContextMenu={e => {
@@ -358,7 +356,6 @@ function ScheduleModalComponent({ modalProps, target, existing }: {
                                 <Button
                                     key={f}
                                     size={Button.Sizes.SMALL}
-                                    look={format === f ? Button.Looks.FILLED : Button.Looks.OUTLINED}
                                     color={format === f ? Button.Colors.BRAND : Button.Colors.PRIMARY}
                                     onClick={() => setFormat(f)}
                                 >
@@ -376,7 +373,6 @@ function ScheduleModalComponent({ modalProps, target, existing }: {
                                 <Button
                                     key={opt.label}
                                     size={Button.Sizes.SMALL}
-                                    look={messageLimit === opt.value ? Button.Looks.FILLED : Button.Looks.OUTLINED}
                                     color={messageLimit === opt.value ? Button.Colors.BRAND : Button.Colors.PRIMARY}
                                     onClick={() => setMessageLimit(opt.value)}
                                 >

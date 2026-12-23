@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { getGuildAcronym } from "@utils/discord";
 import { ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalProps, ModalRoot, ModalSize, openModal } from "@utils/modal";
 import { useForceUpdater } from "@utils/react";
 import type { Guild } from "@vencord/discord-types";
@@ -37,7 +38,7 @@ function GuildIcon({ guild }: { guild: Guild; }) {
             fontWeight: 600,
             overflow: "hidden",
         }}>
-            {guild.acronym}
+            {getGuildAcronym(guild)}
         </div>
     );
 }

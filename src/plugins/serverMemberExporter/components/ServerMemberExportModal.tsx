@@ -354,7 +354,6 @@ export function ServerMemberExportModal({ modalProps, guildId, guildName }: Serv
                                     <div key={p.name} style={{ display: "inline-flex", alignItems: "center", gap: "2px" }}>
                                         <Button
                                             size={Button.Sizes.SMALL}
-                                            look={Button.Looks.OUTLINED}
                                             color={Button.Colors.PRIMARY}
                                             onClick={() => applyPreset(p)}
                                             disabled={isExporting}
@@ -407,7 +406,6 @@ export function ServerMemberExportModal({ modalProps, guildId, guildName }: Serv
                         <div style={{ display: "flex", gap: "8px" }}>
                             <Button
                                 size={Button.Sizes.SMALL}
-                                look={format === "html" ? Button.Looks.FILLED : Button.Looks.OUTLINED}
                                 color={format === "html" ? Button.Colors.BRAND : Button.Colors.PRIMARY}
                                 onClick={() => setFormat("html")}
                                 disabled={isExporting}
@@ -416,7 +414,6 @@ export function ServerMemberExportModal({ modalProps, guildId, guildName }: Serv
                             </Button>
                             <Button
                                 size={Button.Sizes.SMALL}
-                                look={format === "json" ? Button.Looks.FILLED : Button.Looks.OUTLINED}
                                 color={format === "json" ? Button.Colors.BRAND : Button.Colors.PRIMARY}
                                 onClick={() => setFormat("json")}
                                 disabled={isExporting}
@@ -434,7 +431,6 @@ export function ServerMemberExportModal({ modalProps, guildId, guildName }: Serv
                                 <Button
                                     key={opt.label}
                                     size={Button.Sizes.SMALL}
-                                    look={messageLimit === opt.value ? Button.Looks.FILLED : Button.Looks.OUTLINED}
                                     color={messageLimit === opt.value ? Button.Colors.BRAND : Button.Colors.PRIMARY}
                                     onClick={() => setMessageLimit(opt.value)}
                                     disabled={isExporting}
@@ -576,10 +572,10 @@ export function ServerMemberExportModal({ modalProps, guildId, guildName }: Serv
                                 Members ({selectedCount} selected, {members.length} loaded)
                             </Forms.FormTitle>
                             <div style={{ display: "flex", gap: "8px" }}>
-                                <Button size={Button.Sizes.TINY} look={Button.Looks.LINK} onClick={selectAllFiltered} disabled={isExporting}>
+                                <Button look={Button.Looks.LINK} onClick={selectAllFiltered} disabled={isExporting}>
                                     Select All{(search || roleFilter) ? " Shown" : ""}
                                 </Button>
-                                <Button size={Button.Sizes.TINY} look={Button.Looks.LINK} onClick={deselectAll} disabled={isExporting}>
+                                <Button look={Button.Looks.LINK} onClick={deselectAll} disabled={isExporting}>
                                     Deselect All
                                 </Button>
                             </div>
@@ -721,7 +717,6 @@ export function ServerMemberExportModal({ modalProps, guildId, guildName }: Serv
                             </Button>
                             {progress?.status === "fetching" && (
                                 <Button
-                                    look={Button.Looks.OUTLINED}
                                     color={Button.Colors.PRIMARY}
                                     onClick={() => earlyFinishMemberExport(guildId)}
                                     disabled={earlyFinishing}

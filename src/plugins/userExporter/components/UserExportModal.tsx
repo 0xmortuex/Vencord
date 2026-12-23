@@ -306,7 +306,7 @@ export function UserExportModal({ modalProps, user }: UserExportModalProps) {
                             <Button size={Button.Sizes.SMALL} color={Button.Colors.BRAND} onClick={resumeExport}>
                                 Resume
                             </Button>
-                            <Button size={Button.Sizes.SMALL} look={Button.Looks.OUTLINED} color={Button.Colors.PRIMARY} onClick={discardCheckpoint}>
+                            <Button size={Button.Sizes.SMALL} color={Button.Colors.PRIMARY} onClick={discardCheckpoint}>
                                 Discard
                             </Button>
                         </div>
@@ -318,7 +318,6 @@ export function UserExportModal({ modalProps, user }: UserExportModalProps) {
                         <div style={{ display: "flex", gap: "8px" }}>
                             <Button
                                 size={Button.Sizes.SMALL}
-                                look={format === "html" ? Button.Looks.FILLED : Button.Looks.OUTLINED}
                                 color={format === "html" ? Button.Colors.BRAND : Button.Colors.PRIMARY}
                                 onClick={() => setFormat("html")}
                                 disabled={isExporting}
@@ -327,7 +326,6 @@ export function UserExportModal({ modalProps, user }: UserExportModalProps) {
                             </Button>
                             <Button
                                 size={Button.Sizes.SMALL}
-                                look={format === "json" ? Button.Looks.FILLED : Button.Looks.OUTLINED}
                                 color={format === "json" ? Button.Colors.BRAND : Button.Colors.PRIMARY}
                                 onClick={() => setFormat("json")}
                                 disabled={isExporting}
@@ -345,7 +343,6 @@ export function UserExportModal({ modalProps, user }: UserExportModalProps) {
                                 <Button
                                     key={opt.label}
                                     size={Button.Sizes.SMALL}
-                                    look={messageLimit === opt.value ? Button.Looks.FILLED : Button.Looks.OUTLINED}
                                     color={messageLimit === opt.value ? Button.Colors.BRAND : Button.Colors.PRIMARY}
                                     onClick={() => setMessageLimit(opt.value)}
                                     disabled={isExporting}
@@ -427,10 +424,10 @@ export function UserExportModal({ modalProps, user }: UserExportModalProps) {
                                 Servers &amp; Channels ({selectedCount} channel{selectedCount !== 1 ? "s" : ""} selected)
                             </Forms.FormTitle>
                             <div style={{ display: "flex", gap: "8px" }}>
-                                <Button size={Button.Sizes.TINY} look={Button.Looks.LINK} onClick={selectAllServers} disabled={isExporting}>
+                                <Button look={Button.Looks.LINK} onClick={selectAllServers} disabled={isExporting}>
                                     Select All Servers
                                 </Button>
-                                <Button size={Button.Sizes.TINY} look={Button.Looks.LINK} onClick={deselectAll} disabled={isExporting}>
+                                <Button look={Button.Looks.LINK} onClick={deselectAll} disabled={isExporting}>
                                     Deselect All
                                 </Button>
                             </div>
@@ -499,7 +496,6 @@ export function UserExportModal({ modalProps, user }: UserExportModalProps) {
                                                 <div style={{ marginLeft: "24px", marginTop: "4px" }}>
                                                     <div style={{ display: "flex", gap: "8px", marginBottom: "4px" }}>
                                                         <Button
-                                                            size={Button.Sizes.TINY}
                                                             look={Button.Looks.LINK}
                                                             onClick={() => {
                                                                 const ids = guildChannelIds.get(g.id) ?? [];
@@ -514,7 +510,6 @@ export function UserExportModal({ modalProps, user }: UserExportModalProps) {
                                                             Select All Channels
                                                         </Button>
                                                         <Button
-                                                            size={Button.Sizes.TINY}
                                                             look={Button.Looks.LINK}
                                                             onClick={() => {
                                                                 const ids = guildChannelIds.get(g.id) ?? [];
@@ -609,7 +604,6 @@ export function UserExportModal({ modalProps, user }: UserExportModalProps) {
                             </Button>
                             {progress?.status === "fetching" && (
                                 <Button
-                                    look={Button.Looks.OUTLINED}
                                     color={Button.Colors.PRIMARY}
                                     onClick={saveProgress}
                                     aria-label="Save progress so you can resume this export later"

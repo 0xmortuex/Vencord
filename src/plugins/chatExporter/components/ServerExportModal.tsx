@@ -148,7 +148,7 @@ export function ServerExportModal({ modalProps, guildId, guildName }: ServerExpo
                             <Button size={Button.Sizes.SMALL} color={Button.Colors.BRAND} onClick={resumeExport}>
                                 Resume
                             </Button>
-                            <Button size={Button.Sizes.SMALL} look={Button.Looks.OUTLINED} color={Button.Colors.PRIMARY} onClick={discardCheckpoint}>
+                            <Button size={Button.Sizes.SMALL} color={Button.Colors.PRIMARY} onClick={discardCheckpoint}>
                                 Discard
                             </Button>
                         </div>
@@ -160,7 +160,6 @@ export function ServerExportModal({ modalProps, guildId, guildName }: ServerExpo
                         <div style={{ display: "flex", gap: "8px" }}>
                             <Button
                                 size={Button.Sizes.SMALL}
-                                look={format === "html" ? Button.Looks.FILLED : Button.Looks.OUTLINED}
                                 color={format === "html" ? Button.Colors.BRAND : Button.Colors.PRIMARY}
                                 onClick={() => setFormat("html")}
                                 disabled={isExporting}
@@ -169,7 +168,6 @@ export function ServerExportModal({ modalProps, guildId, guildName }: ServerExpo
                             </Button>
                             <Button
                                 size={Button.Sizes.SMALL}
-                                look={format === "json" ? Button.Looks.FILLED : Button.Looks.OUTLINED}
                                 color={format === "json" ? Button.Colors.BRAND : Button.Colors.PRIMARY}
                                 onClick={() => setFormat("json")}
                                 disabled={isExporting}
@@ -192,7 +190,6 @@ export function ServerExportModal({ modalProps, guildId, guildName }: ServerExpo
                                 <Button
                                     key={opt.label}
                                     size={Button.Sizes.SMALL}
-                                    look={messageLimit === opt.value ? Button.Looks.FILLED : Button.Looks.OUTLINED}
                                     color={messageLimit === opt.value ? Button.Colors.BRAND : Button.Colors.PRIMARY}
                                     onClick={() => setMessageLimit(opt.value)}
                                     disabled={isExporting}
@@ -238,10 +235,10 @@ export function ServerExportModal({ modalProps, guildId, guildName }: ServerExpo
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                             <Forms.FormTitle>Channels ({selectedCount}/{channels.length} selected)</Forms.FormTitle>
                             <div style={{ display: "flex", gap: "8px" }}>
-                                <Button size={Button.Sizes.TINY} look={Button.Looks.LINK} onClick={selectAll} disabled={isExporting}>
+                                <Button look={Button.Looks.LINK} onClick={selectAll} disabled={isExporting}>
                                     Select All{search.trim() ? " (shown)" : ""}
                                 </Button>
-                                <Button size={Button.Sizes.TINY} look={Button.Looks.LINK} onClick={selectNone} disabled={isExporting}>
+                                <Button look={Button.Looks.LINK} onClick={selectNone} disabled={isExporting}>
                                     Select None
                                 </Button>
                             </div>
@@ -304,7 +301,6 @@ export function ServerExportModal({ modalProps, guildId, guildName }: ServerExpo
                             </Button>
                             {progress?.status === "fetching" && !combineFiles && (
                                 <Button
-                                    look={Button.Looks.OUTLINED}
                                     color={Button.Colors.PRIMARY}
                                     onClick={saveProgress}
                                     aria-label="Save progress so you can resume this export later"
@@ -314,7 +310,6 @@ export function ServerExportModal({ modalProps, guildId, guildName }: ServerExpo
                             )}
                             {progress?.status === "fetching" && (
                                 <Button
-                                    look={Button.Looks.OUTLINED}
                                     color={Button.Colors.PRIMARY}
                                     onClick={finishEarly}
                                     disabled={earlyFinishing}

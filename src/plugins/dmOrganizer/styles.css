@@ -93,12 +93,12 @@
     transition: opacity 0.15s ease;
 }
 
-.vc-dmorg-folder-header:hover .vc-dmorg-search-icon {
-    opacity: 1;
-}
-
 .vc-dmorg-search-icon:hover {
     color: #dcddde;
+}
+
+.vc-dmorg-folder-header:hover .vc-dmorg-search-icon {
+    opacity: 1;
 }
 
 /* Search bar */
@@ -136,7 +136,7 @@
 
 /* Drop target highlight */
 .vc-dmorg-drop-target {
-    background: rgba(88, 101, 242, 0.1);
+    background: rgb(88 101 242 / 10%);
     border-radius: 4px;
 }
 

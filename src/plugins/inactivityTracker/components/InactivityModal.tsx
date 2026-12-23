@@ -264,7 +264,6 @@ function InactivityModalComponent({ guildId, modalProps }: { guildId: string; mo
                     {tooltipProps => (
                         <Button
                             {...tooltipProps}
-                            look={Button.Looks.OUTLINED}
                             color={Button.Colors.PRIMARY}
                             size={Button.Sizes.SMALL}
                             onClick={() => exportCsv(filteredMembers, guildName)}

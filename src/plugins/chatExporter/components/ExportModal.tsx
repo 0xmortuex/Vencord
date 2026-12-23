@@ -123,7 +123,7 @@ export function ExportModal({ modalProps, channelId, channelName, serverName }: 
                             <Button size={Button.Sizes.SMALL} color={Button.Colors.BRAND} onClick={resumeExport}>
                                 Resume
                             </Button>
-                            <Button size={Button.Sizes.SMALL} look={Button.Looks.OUTLINED} color={Button.Colors.PRIMARY} onClick={discardCheckpoint}>
+                            <Button size={Button.Sizes.SMALL} color={Button.Colors.PRIMARY} onClick={discardCheckpoint}>
                                 Discard
                             </Button>
                         </div>
@@ -135,7 +135,6 @@ export function ExportModal({ modalProps, channelId, channelName, serverName }: 
                         <div style={{ display: "flex", gap: "8px" }}>
                             <Button
                                 size={Button.Sizes.SMALL}
-                                look={format === "html" ? Button.Looks.FILLED : Button.Looks.OUTLINED}
                                 color={format === "html" ? Button.Colors.BRAND : Button.Colors.PRIMARY}
                                 onClick={() => setFormat("html")}
                                 disabled={isExporting}
@@ -144,7 +143,6 @@ export function ExportModal({ modalProps, channelId, channelName, serverName }: 
                             </Button>
                             <Button
                                 size={Button.Sizes.SMALL}
-                                look={format === "json" ? Button.Looks.FILLED : Button.Looks.OUTLINED}
                                 color={format === "json" ? Button.Colors.BRAND : Button.Colors.PRIMARY}
                                 onClick={() => setFormat("json")}
                                 disabled={isExporting}
@@ -162,7 +160,6 @@ export function ExportModal({ modalProps, channelId, channelName, serverName }: 
                                 <Button
                                     key={opt.label}
                                     size={Button.Sizes.SMALL}
-                                    look={messageLimit === opt.value ? Button.Looks.FILLED : Button.Looks.OUTLINED}
                                     color={messageLimit === opt.value ? Button.Colors.BRAND : Button.Colors.PRIMARY}
                                     onClick={() => setMessageLimit(opt.value)}
                                     disabled={isExporting}
@@ -281,7 +278,6 @@ export function ExportModal({ modalProps, channelId, channelName, serverName }: 
                             </Button>
                             {progress?.status === "fetching" && (
                                 <Button
-                                    look={Button.Looks.OUTLINED}
                                     color={Button.Colors.PRIMARY}
                                     onClick={saveProgress}
                                     aria-label="Save progress so you can resume this export later"

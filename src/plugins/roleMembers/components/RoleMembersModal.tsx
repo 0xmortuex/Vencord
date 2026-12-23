@@ -8,12 +8,12 @@ import ErrorBoundary from "@components/ErrorBoundary";
 import { ModalCloseButton, ModalContent, ModalHeader, ModalProps, ModalRoot, ModalSize, openModal } from "@utils/modal";
 import { FluxDispatcher, GuildMemberStore, GuildRoleStore, Text, TextInput, useEffect, useMemo, UserStore, useState, useStateFromStores } from "@webpack/common";
 
-function getRoleDotColor(role: { colorString: string | null; }): string {
+function getRoleDotColor(role: { colorString: string | undefined; }): string {
     if (!role?.colorString || role.colorString === "#000000") return "var(--interactive-normal)";
     return role.colorString;
 }
 
-function getRoleTextColor(role: { colorString: string | null; }): string {
+function getRoleTextColor(role: { colorString: string | undefined; }): string {
     if (!role?.colorString || role.colorString === "#000000") return "var(--text-normal)";
     return role.colorString;
 }
@@ -50,7 +50,7 @@ function RoleMembersModalComponent({ guildId, roleId, modalProps, onBack }: { gu
     }, [memberIds.length]);
 
     const members = useMemo(() => {
-        const result: Array<{ userId: string; nick: string | undefined; joinedAt: string | undefined; }> = [];
+        const result: Array<{ userId: string; nick: string | null | undefined; joinedAt: string | undefined; }> = [];
 
         for (const userId of memberIds) {
             const member = GuildMemberStore.getMember(guildId, userId);
@@ -163,7 +163,7 @@ function RoleMembersModalComponent({ guildId, roleId, modalProps, onBack }: { gu
     );
 }
 
-function MemberRow({ userId, nick, joinedAt, guildId }: { userId: string; nick: string | undefined; joinedAt: string | undefined; guildId: string; }) {
+function MemberRow({ userId, nick, joinedAt, guildId }: { userId: string; nick: string | null | undefined; joinedAt: string | undefined; guildId: string; }) {
     const user = UserStore.getUser(userId);
     if (!user) return null;
 
