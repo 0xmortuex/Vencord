@@ -54,7 +54,7 @@ function renderMarkdown(text: string): string {
 
     // Links
     // A single pass: a second one would match the URL again inside the href just written and break out of the attribute
-    html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<]+)/g, (_match, label, target, bare) =>
+    html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)<]+)\)|(https?:\/\/[^\s<]+)/g, (_match, label, target, bare) =>
         `<a href="${target ?? bare}" style="color:#00aff4;text-decoration:none;" target="_blank">${label ?? bare}</a>`
     );
 
